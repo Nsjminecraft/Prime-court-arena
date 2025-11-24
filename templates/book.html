@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Book court{% endblock %}
+{% block content %}
+  <h2>Book a court</h2>
+  <form method="post" class="form">
+    <label>Location
+      <select id="location" name="location" required>
+        <option value="">Select location</option>
+        {% for loc in locations %}
+          <option value="{{ loc.id }}" data-open="{{ loc.open_time }}" data-close="{{ loc.close_time }}" data-price="{{ loc.price_per_hour }}" data-courts='{{ loc.courts|tojson }}'>{{ loc.name }}{% if loc.city %} — {{ loc.city }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Court
+      <select id="court" name="court" required>
+        <option value="">Select a location first</option>
+      </select>
+    </label>
+    <label>Date
+      <input id="date" name="date" type="date" required />
+    </label>
+    <label>Time slot
+      <select id="time" name="time" required>
+        <option value="">Select a location first</option>
+      </select>
+    </label>
+  <div id="price-info" class="muted">Price per hour: <strong id="price-per-hour">--</strong> <span id="currency-label">{{ DEFAULT_CURRENCY.upper() }}</span></div>
+    <button class="btn" type="submit">Proceed to payment</button>
+  </form>
+
+  <script>
+    // client-side: enforce date range (today..+30 days) and build time slots from location open/close
+    (function(){
+      const dateInput = document.getElementById('date');
+      const timeSelect = document.getElementById('time');
+      const locSelect = document.getElementById('location');
+      const minDate = '{{ min_date }}';
+      const maxDate = '{{ max_date }}';
+      if(dateInput){ dateInput.min = minDate; dateInput.max = maxDate; }
+
+      function buildSlots(openStr, closeStr){
+        // openStr/closeStr 'HH:MM'
+        const [oh, om] = openStr.split(':').map(Number);
+        const [ch, cm] = closeStr.split(':').map(Number);
+        const start = oh*60 + om;
+        const end = ch*60 + cm;
+  const slotMinutes = 60; // 60 minute slots (1 hour)
+        const slots = [];
+        for(let t = start; t + slotMinutes <= end; t += slotMinutes){
+          const hh = String(Math.floor(t/60)).padStart(2,'0');
+          const mm = String(t%60).padStart(2,'0');
+          slots.push(hh + ':' + mm);
+        }
+        return slots;
+      }
+
+      function updateTimeOptions(){
+        const opt = locSelect.options[locSelect.selectedIndex];
+        const open = opt ? opt.dataset.open : null;
+        const close = opt ? opt.dataset.close : null;
+        const courtsData = opt ? opt.getAttribute('data-courts') : null;
+        timeSelect.innerHTML = '';
+        const courtSelect = document.getElementById('court');
+        if(courtSelect){ courtSelect.innerHTML = ''; }
+        // show price per hour
+        const priceEl = document.getElementById('price-per-hour');
+        if(opt && opt.dataset.price){
+          if(priceEl) priceEl.textContent = parseFloat(opt.dataset.price).toFixed(2);
+        } else {
+          if(priceEl) priceEl.textContent = '--';
+        }
+        // update currency label (in case templates changed it)
+        const curr = '{{ DEFAULT_CURRENCY.upper() }}';
+        const currEl = document.getElementById('currency-label');
+        if(currEl) currEl.textContent = curr;
+        if(!open || !close){
+          const o = document.createElement('option'); o.value = ''; o.textContent = 'Select a location first'; timeSelect.appendChild(o);
+          if(courtSelect){ const co = document.createElement('option'); co.value=''; co.textContent='Select a location first'; courtSelect.appendChild(co); }
+          return;
+        }
+        const slots = buildSlots(open, close);
+        if(slots.length===0){
+          const o = document.createElement('option'); o.value=''; o.textContent='No slots'; timeSelect.appendChild(o); return;
+        }
+        slots.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; timeSelect.appendChild(o); });
+        // populate courts
+        if(courtSelect){
+          try{
+            const parsed = courtsData ? JSON.parse(courtsData) : [];
+            if(parsed.length===0){ const co = document.createElement('option'); co.value=''; co.textContent='No courts'; courtSelect.appendChild(co); }
+            parsed.forEach(c => {
+              const co = document.createElement('option');
+              co.value = c.name;
+              const sportLabel = c.sport ? (' — ' + (c.sport.charAt(0).toUpperCase()+c.sport.slice(1))) : '';
+              co.textContent = c.name + sportLabel;
+              courtSelect.appendChild(co);
+            });
+          }catch(e){
+            const co = document.createElement('option'); co.value=''; co.textContent='No courts'; courtSelect.appendChild(co);
+          }
+        }
+      }
+
+      locSelect && locSelect.addEventListener('change', updateTimeOptions);
+      // initialize if a location already selected
+      updateTimeOptions();
+    })();
+  </script>
+{% endblock %}

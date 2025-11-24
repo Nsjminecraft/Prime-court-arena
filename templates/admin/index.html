@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Dashboard{% endblock %}
+{% block content %}
+  <h2>Admin Dashboard</h2>
+  <p>Recent bookings</p>
+  <table class="admin-table">
+    <thead><tr><th>ID</th><th>User</th><th>Court</th><th>Date</th><th>Time</th><th>Location</th><th>Paid</th></tr></thead>
+    <tbody>
+    {% for b in bookings %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.user_email or '—' }}</td>
+        <td>{{ b.court }}</td>
+        <td>{{ b.start_str }}</td>
+        <td>{{ b.time_str }}</td>
+        <td>{{ b.location.name if b.location else '—' }}</td>
+        <td>{% if b.paid %}<span class="badge paid">Yes</span>{% else %}<span class="badge unpaid">No</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><a href="{{ url_for('admin_locations') }}" class="btn">Manage locations</a></p>
+{% endblock %}

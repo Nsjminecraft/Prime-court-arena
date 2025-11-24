@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Calendar{% endblock %}
+{% block content %}
+  <h2>Bookings calendar</h2>
+  <form method="get" class="inline">
+    <label>Location
+      <select name="location">
+        <option value="">All</option>
+        {% for loc in locations %}
+          <option value="{{ loc._id }}" {% if loc._id|string == selected_location %}selected{% endif %}>{{ loc.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Month
+      <input type="month" name="month" value="{{ month_value }}" />
+    </label>
+    <button class="btn" type="submit">Go</button>
+  </form>
+
+  <table class="calendar">
+    <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+    <tbody>
+      {% for week in weeks %}
+        <tr>
+        {% for day in week %}
+          {% if day %}
+            <td class="calendar-day">
+              <div class="day-num">{{ day.day }}</div>
+              <div class="day-bookings">
+                {% for b in bookings_by_date.get(day.iso, []) %}
+                  <div class="bk">{{ b.time_str }} — {{ b.court }} ({{ b.user_email or '—' }})</div>
+                {% endfor %}
+              </div>
+              <form method="post" action="{{ url_for('set_location_hours') }}">
+                <input type="hidden" name="location_id" value="{{ selected_location }}" />
+                <input type="hidden" name="date" value="{{ day.iso }}" />
+                <label>Open <input name="open_time" type="time" value="{{ overrides.get(day.iso, {}).get('open_time','') }}" /></label>
+                <label>Close <input name="close_time" type="time" value="{{ overrides.get(day.iso, {}).get('close_time','') }}" /></label>
+                <button class="btn small" type="submit">Set</button>
+              </form>
+            </td>
+          {% else %}
+            <td></td>
+          {% endif %}
+        {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Badminton Booking{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <div class="brand">
+          <a class="logo" href="{{ url_for('index') }}">{{ COMPANY_NAME }}</a>
+          <span class="tag">Official booking for {{ COMPANY_NAME }} locations</span>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('book') }}">Book</a>
+          <a href="{{ url_for('support') }}">Support</a>
+          {% if current_user and current_user.is_admin %}
+            <a class="admin" href="{{ url_for('admin_index') }}">Admin</a>
+          {% endif %}
+          {% if current_user %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+          {% else %}
+            <a href="{{ url_for('signup') }}">Sign up</a>
+            <a href="{{ url_for('login') }}">Log in</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="flashes">
+            {% for m in messages %}
+              <li>{{ m }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">&copy; {{ current_year }} {{ COMPANY_NAME }}</div>
+    </footer>
+  </body>
+</html>

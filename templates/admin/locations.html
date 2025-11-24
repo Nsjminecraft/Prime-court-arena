@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Locations{% endblock %}
+{% block content %}
+  <h2>Manage Locations</h2>
+  <form method="post" class="form">
+    <label>Name
+      <input name="name" required />
+    </label>
+    <label>Address
+      <input name="address" required />
+    </label>
+    <fieldset class="courts">
+      <legend>Courts (add one or more)</legend>
+      <div id="courts-list">
+        <div class="court-row">
+          <input name="court_name" placeholder="Court name (e.g. Court 1)" />
+          <select name="court_sport">
+            <option value="badminton">Badminton</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="add-court" class="btn small">Add another court</button>
+    </fieldset>
+    <label>Open time
+      <input name="open_time" type="time" value="08:00" />
+    </label>
+    <label>Close time
+      <input name="close_time" type="time" value="22:00" />
+    </label>
+    <label>Price per hour (USD)
+      <input name="price_per_hour" type="number" step="0.01" value="10.00" />
+    </label>
+    <label>City
+      <input name="city" />
+    </label>
+    <label>Country
+      <input name="country" />
+    </label>
+    <button class="btn" type="submit">Add location</button>
+  </form>
+
+  <h3>Existing</h3>
+  <ul>
+    {% for loc in locations %}
+      <li>
+        <strong>{{ loc.name }}</strong> — {{ loc.address }} {{ loc.city or '' }}
+        {% if loc.get('courts') %}
+          <div class="existing-courts">
+            <em>Courts:</em>
+            <ul>
+              {% for c in loc.get('courts', []) %}
+                <li>{{ c.name }} — {{ c.sport }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        <form method="post" class="inline" style="display:inline-block;margin-left:1rem">
+          <input type="hidden" name="loc_id" value="{{ loc._id }}" />
+          <label style="display:inline-block;margin-right:0.5rem">Open
+            <input name="open_time" type="time" value="{{ loc.get('open_time','08:00') }}" />
+          </label>
+          <label style="display:inline-block;margin-right:0.5rem">Close
+            <input name="close_time" type="time" value="{{ loc.get('close_time','22:00') }}" />
+          </label>
+          <label style="display:inline-block;margin-right:0.5rem">Price
+            <input name="price_per_hour" type="number" step="0.01" value="{{ loc.get('price_per_hour', '10.00') }}" />
+          </label>
+          <button class="btn small" type="submit">Update</button>
+        </form>
+        <form method="post" class="inline" style="display:inline-block;margin-left:1rem">
+          <input type="hidden" name="loc_id" value="{{ loc._id }}" />
+          <input name="new_court_name" placeholder="New court name" />
+          <select name="new_court_sport">
+            <option value="badminton">Badminton</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+          </select>
+          <button class="btn small" type="submit">Add court</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+  <script>
+    document.getElementById('add-court').addEventListener('click', function(){
+      const row = document.createElement('div'); row.className='court-row';
+      row.innerHTML = '<input name="court_name" placeholder="Court name (e.g. Court 1)" /> <select name="court_sport">\n            <option value="badminton">Badminton</option>\n            <option value="pickleball">Pickleball</option>\n            <option value="tennis">Tennis</option>\n          </select>';
+      document.getElementById('courts-list').appendChild(row);
+    });
+  </script>
+{% endblock %}

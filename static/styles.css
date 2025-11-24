@@ -1,0 +1,51 @@
+:root{
+  --bg:#0b0f1a;
+  --panel:rgba(255,255,255,0.04);
+  --glass:rgba(255,255,255,0.05);
+  --accent:#6ee7b7;
+  --accent-2:#7dd3fc;
+  --muted:#9aa6b2;
+  --card-shadow: 0 6px 18px rgba(12,17,26,0.6);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#020617 0%,#07112a 60%);color:#e6eef6;margin:0}
+.container{max-width:1100px;margin:0 auto;padding:1.25rem}
+.site-header{backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+.site-header .topbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem}
+.brand .logo{font-weight:800;color:var(--accent);font-size:1.2rem;text-decoration:none}
+.brand .tag{display:block;font-size:0.8rem;color:var(--muted);margin-left:0.4rem}
+.nav a{margin-left:0.9rem;color:var(--muted);text-decoration:none;padding:0.45rem 0.6rem;border-radius:8px}
+.nav a.admin{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#032;box-shadow:0 6px 18px rgba(125,211,252,0.08)}
+.hero{padding:2rem;background:linear-gradient(180deg,rgba(125,211,252,0.04),transparent);border-radius:12px;margin-bottom:1rem;text-align:center;display:block}
+.hero h2{font-size:1.8rem;margin:0 0 0.4rem;color:#fff;text-align:center}
+.lead{color:var(--muted);margin-bottom:1rem;text-align:center}
+.hero-actions{display:inline-flex;gap:0.5rem}
+.hero-actions .btn{margin-right:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:var(--panel);padding:1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--card-shadow)}
+.card.neon{box-shadow:0 10px 30px rgba(110,231,183,0.06);border:1px solid rgba(110,231,183,0.08)}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#042;padding:0.6rem 0.9rem;border-radius:10px;text-decoration:none;border:none;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted)}
+.btn.large{padding:0.9rem 1.2rem;font-size:1.05rem}
+.form{max-width:540px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.form label{display:block;margin-bottom:0.6rem}
+.form input,.form select,.form textarea{width:100%;padding:0.6rem;border:1px solid rgba(255,255,255,0.04);border-radius:8px;background:transparent;color:inherit}
+.flashes{list-style:none;padding:0;margin:0 0 1rem 0}
+.flashes li{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);padding:0.6rem;border-radius:8px}
+.bookings{list-style:none;padding:0}
+.bookings li{background:var(--glass);padding:0.8rem;border-radius:10px;margin-bottom:0.6rem;display:flex;align-items:center;justify-content:space-between}
+.badge{padding:0.25rem 0.6rem;border-radius:8px;font-size:0.82rem}
+.paid{background:linear-gradient(90deg,#0f5132,#198754);color:#dff7e3}
+.unpaid{background:linear-gradient(90deg,#6f1b1b,#b91c1c);color:#ffe3e3}
+.inline{display:inline;margin:0}
+.site-footer{margin-top:2rem;padding:1rem 0;text-align:center;color:var(--muted)}
+
+/* admin list */
+.admin-list{list-style:none;padding:0}
+.admin-list li{background:rgba(255,255,255,0.02);padding:0.6rem;border-radius:8px;margin-bottom:0.4rem}
+
+@media (max-width:800px){
+  .site-header .topbar{flex-direction:column;align-items:flex-start}
+  .nav{margin-top:0.6rem}
+  .hero h2{font-size:1.3rem}
+}

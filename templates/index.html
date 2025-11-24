@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Home - Badminton{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h2>Find courts. Book fast. Play more.</h2>
+    <p class="lead">Search across multiple locations and reserve a court in seconds.</p>
+    <div class="hero-actions">
+      <a class="btn large" href="{{ url_for('book') }}">Book a court</a>
+      <a class="btn ghost" href="{{ url_for('support') }}">Get support</a>
+    </div>
+  </section>
+
+  <h3>Popular courts right now</h3>
+  <div class="grid">
+    {% for item in popular_courts %}
+      <div class="card neon">
+        <h3>{{ item.court }}{% if item.location_name %} — {{ item.location_name }}{% endif %}</h3>
+        <p>{% if item.count > 0 %}Booked {{ item.count }} time{{ 's' if item.count != 1 }}{% else %}Quick booking at all locations.{% endif %}</p>
+        <a class="btn" href="{{ url_for('book') }}">Book now</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

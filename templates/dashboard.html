@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h2>Your Bookings</h2>
+  <p>Welcome {{ user.email }}</p>
+  {% if bookings %}
+    <ul class="bookings">
+      {% for b in bookings %}
+        <li>
+          <div>
+            <strong>{{ b.court }}</strong> — {{ b.start_str }}
+          </div>
+          <div>
+          {% if b.paid %}
+            <span class="badge paid">Paid</span>
+          {% else %}
+            <span class="badge unpaid">Unpaid</span>
+          {% endif %}
+          <form method="post" action="{{ url_for('cancel_booking', bid=b.id) }}" class="inline">
+            <button class="btn small" type="submit">Cancel</button>
+          </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No bookings yet. <a href="{{ url_for('book') }}">Make one</a>.</p>
+  {% endif %}
+{% endblock %}

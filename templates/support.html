@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Support{% endblock %}
+{% block content %}
+  <h2>Support</h2>
+  <p>If you need help with bookings, payments, or accounts, contact us using the form below or email <strong>support@primecourtarena.example</strong>.</p>
+  <form class="form">
+    <label>Your email
+      <input type="email" required />
+    </label>
+    <label>Message
+      <textarea rows="6"></textarea>
+    </label>
+    <button class="btn" type="submit">Send</button>
+  </form>
+  <section class="support-faq">
+    <h3>Quick answers</h3>
+    <ul>
+      <li>Payments are processed via Stripe. Use test cards in development.</li>
+      <li>You can cancel bookings from your dashboard before the start time.</li>
+    </ul>
+  </section>
+{% endblock %}
